@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e6b6a">
+<title>Buku Saku Magang Hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f4;--card:#fff;--ink:#12302f;--muted:#587170;--brand:#0e6b6a;--brand-ink:#fff;--tint:#dff0ee;--sun:#ffc857;--line:#dce6e4;--ok:#d9f2e1;--no:#fde0de;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1716;--card:#15231f;--ink:#e6f2ef;--muted:#8fa9a5;--brand:#1c8f8d;--tint:#1b3532;--line:#25403c;--ok:#1d3a2a;--no:#432322;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hero{background:var(--brand);color:var(--brand-ink);padding:calc(24px + env(safe-area-inset-top,0px)) 20px 60px;border-radius:0 0 32px 32px}
+.hero>div{max-width:680px;margin:0 auto}
+.hero small{opacity:.85;font-weight:500}
+.hero h1{margin:2px 0 0;font-size:1.65rem;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.hero p{margin:6px 0 0;opacity:.88;font-size:.95rem}
+main{max-width:680px;margin:-36px auto 0;padding:0 16px calc(96px + env(safe-area-inset-bottom,0px))}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:0 16px;box-shadow:0 6px 20px rgba(8,50,49,.14)}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;padding:15px 0;min-width:0}
+.search input:focus{outline:none}
+.search:focus-within{outline:3px solid var(--sun)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:var(--tint);color:var(--brand);font:inherit;font-weight:700;font-size:.9rem;padding:8px 16px;border-radius:999px;cursor:pointer}
+@media (prefers-color-scheme:dark){.tabs button{color:#bfe6e2}}
+.tabs button.on{background:var(--sun);color:#3a2a00}
+details{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:10px 0;overflow:hidden}
+summary{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;list-style:none;font-weight:700}
+summary::-webkit-details-marker{display:none}
+.ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--tint);display:grid;place-items:center;font-size:1.4rem}
+.ic.ok{background:var(--ok)}.ic.no{background:var(--no)}
+.tt{flex:1;min-width:0}
+.tt small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
+summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.body{padding:0 18px 18px 74px}
+.body p{margin:6px 0}
+.body ul{margin:6px 0;padding-left:18px}
+.body li{margin:6px 0}
+.body li::marker{color:var(--brand)}
+.empty{display:none;text-align:center;color:var(--muted);padding:32px 0}
+.fb{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px}
+.fb p{margin:0 0 12px}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);text-decoration:none;font-weight:700;padding:11px 18px;border-radius:12px;margin:0 8px 12px 0}
+.btn.alt{background:var(--tint);color:var(--brand)}
+@media (prefers-color-scheme:dark){.btn.alt{color:#bfe6e2}}
+.fb iframe{width:100%;height:720px;border:0;border-radius:12px;background:#fff}
+.status{text-align:center;color:var(--muted);font-size:.8rem;padding:16px 0 4px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{flex:1;max-width:120px;text-align:center;text-decoration:none;color:var(--muted);font-size:.7rem;font-weight:700;padding:8px 2px 10px}
+nav a span{display:block;font-size:1.35rem;line-height:1.3;filter:grayscale(1);opacity:.7}
+nav a.on{color:var(--brand)}
+nav a.on span{filter:none;opacity:1}
+@media (prefers-color-scheme:dark){nav a.on{color:#bfe6e2}}
+@media (max-width:420px){.body{padding-left:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div>
+<small id="hotel"></small>
+<h1 id="ptitle"></h1>
+<p id="pdesc"></p>
+</div></header>
+<main>
+<label class="search" id="sbox">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input type="search" id="q" placeholder="Cari di halaman ini" aria-label="Cari">
+</label>
+<div class="tabs" id="tabs"></div>
+<section id="list"></section>
+<p class="empty" id="empty">Tidak ditemukan. Coba kata kunci lain.</p>
+<section id="fb" hidden></section>
+<div class="status" id="status"></div>
+</main>
+<nav id="nav" aria-label="Menu utama"></nav>
+<script>
+// ===== PENGRules =====
+var HOTEL_NAME = "The Premiere Hotel Padang";
+// Link "Publish to web" format CSV dari Google Sheet:
+var SHEET_CSV_URL = "";
+// Link Google Form untuk halaman Masukan (opsional) dan/atau email tujuan:
+var FEEDBACK_FORM_URL = "";
+var FEEDBACK_EMAIL = "";
+// Kolom sheet (baris 1 = header): Halaman | Kategori | Judul | Isi
+// Halaman diisi salah satu: Boleh, Rules, Training, Departemen
+// Judul boleh diawali emoji (jadi ikon). Isi: baris "- " jadi poin, baris lain jadi paragraf.
+// Urutan kategori di halaman Departemen:
+var DEPT_ORDER = ["HK","FO","Accounting","SM","ENG","HRD"];
+// =======================
+var PAGES = {
+ boleh:{t:"Boleh dan tidak boleh",d:"Pegangan sikap selama di hotel.",i:"✅",n:"Boleh"},
+ Rules:{t:"Rules hotel",d:"Rules umum yang berlaku untuk semua orang di hotel.",i:"📜",n:"Rules"},
+ training:{t:"Materi training",d:"Bahan belajar untuk anak magang.",i:"🎓",n:"Training"},
+ departemen:{t:"Rules departemen",d:"Pilih departemen tempat kamu bertugas.",i:"🏢",n:"Dept"},
+ masukan:{t:"Masukan untuk hotel",d:"Saran dan kesanmu membantu hotel menjadi lebih baik.",i:"💬",n:"Masukan"}
+};
+var FALLBACK = [
+["boleh","Boleh","✅ Yang boleh dilakukan","- Menyapa tamu dengan ramah dan senyum\n- Mengantar tamu ke lokasi yang ditanyakan\n- Bertanya ke pembimbing kalau ragu\n- Mencatat kegiatan di logbook"],
+["boleh","Tidak boleh","❌ Yang tidak boleh dilakukan","- Meminta atau menerima tip dari tamu\n- Masuk kamar tamu tanpa tugas dan izin\n- Memotret tamu atau area privat\n- Membocorkan data tamu dan hotel\n- Bermain HP di area tamu"],
+["Rules","Umum","👔 Penampilan dan seragam","- Rapi, bersih, name tag terpasang\n- Rambut dan kuku sesuai standar hotel"],
+["Rules","Umum","⏰ Kehadiran","- Hadir 15 menit sebelum shift\n- Isi absensi setiap hari\n- Izin atau sakit: kabari pembimbing sebelum shift"],
+["Rules","Keselamatan","🧯 Keselamatan kerja","- Kenali jalur evakuasi, APAR, dan titik kumpul\n- Laporkan hal berbahaya segera"],
+["training","Dasar","🏨 Pengenalan hotel","- Profil, struktur organisasi, dan fasilitas hotel\n- Peran tiap departemen"],
+["training","Dasar","🗣️ Salam dan telepon","- Salam sesuai waktu: pagi, siang, sore, malam\n- Angkat telepon sebelum dering ketiga\n- Sebut nama hotel, departemen, dan nama kamu"],
+["training","Keselamatan","🔥 Kebakaran dan darurat","- Tetap tenang dan bunyikan alarm\n- Ikuti jalur evakuasi menuju titik kumpul"],
+["departemen","HK","🛏️ Housekeeping (HK)","- Ikuti daftar kamar dari supervisor\n- Gunakan APD saat membersihkan\n- Barang tamu yang ditemukan: serahkan ke supervisor dan catat"],
+["departemen","FO","🛎️ Front Office (FO)","- Menangani check-in, check-out, dan informasi tamu\n- Jaga kerahasiaan data tamu\n- Anak magang membantu dengan pendampingan"],
+["departemen","Accounting","💼 Accounting","- Data keuangan bersifat rahasia\n- Cek angka dua kali\n- Dokumen tidak dibawa keluar ruangan"],
+["departemen","SM","📣 Sales and Marketing (SM)","- Membantu materi promosi dan data klien\n- Jangan menyebarkan harga atau data klien"],
+["departemen","ENG","🔧 Engineering (ENG)","- Gunakan APD dan ikuti prosedur K3\n- Jangan menyentuh panel listrik atau mesin tanpa pendamping"],
+["departemen","HRD","👥 HRD","- Mengurus absensi, penilaian, dan administrasi magang\n- Pertanyaan soal sertifikat dan kontrak ke HRD"]
+];
+function parseCSV(t){var r=[],row=[],c="",q=false,i=0;for(;i<t.length;i++){var ch=t[i];
+ if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+ else if(ch=='"')q=true;else if(ch==','){row.push(c);c=""}
+ else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;row.push(c);r.push(row);row=[];c=""}
+ else c+=ch}
+ if(c||row.length){row.push(c);r.push(row)}return r}
+function esc(s){return s.replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+function bodyHTML(s){var o="",u=false;s.split("\n").forEach(function(l){l=l.trim();if(!l)return;
+ if(l.indexOf("- ")===0){if(!u){o+="<ul>";u=true}o+="<li>"+esc(l.slice(2))+"</li>"}
+ else{if(u){o+="</ul>";u=false}o+="<p>"+esc(l)+"</p>"}});if(u)o+="</ul>";return o}
+function tone(c){c=c.toLowerCase();return c.indexOf("tidak")===0?"no":c.indexOf("boleh")===0?"ok":""}
+function split(t,tn){var m=t.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u);return m?[m[1],m[2]]:[tn==="ok"?"✅":tn==="no"?"❌":"📌",t]}
+var rows=FALLBACK,cur="Semua",lastPage="",$=function(id){return document.getElementById(id)};
+function page(){var h=(location.hash||"#boleh").slice(1);return PAGES[h]?h:"boleh"}
+function sorted(cats,p){if(p!=="departemen")return cats;
+ var o=DEPT_ORDER.filter(function(c){return cats.indexOf(c)>=0});
+ return o.concat(cats.filter(function(c){return o.indexOf(c)<0}))}
+function render(){
+ var p=page(),P=PAGES[p];
+ if(p!==lastPage){cur="Semua";$("q").value="";lastPage=p}
+ $("hotel").textContent=HOTEL_NAME;$("ptitle").textContent=P.t;$("pdesc").textContent=P.d;
+ $("nav").innerHTML=Object.keys(PAGES).map(function(k){return "<a href='#"+k+"'"+(k===p?" class='on' aria-current='page'":"")+"><span>"+PAGES[k].i+"</span>"+PAGES[k].n+"</a>"}).join("");
+ var isFb=p==="masukan";
+ $("sbox").style.display=isFb?"none":"";$("tabs").style.display=isFb?"none":"";$("list").style.display=isFb?"none":"";$("empty").style.display="none";$("fb").hidden=!isFb;
+ if(isFb){renderFb();return}
+ var pr=rows.filter(function(r){return r[0]===p}),cats=["Semua"];
+ var all=[];pr.forEach(function(r){if(all.indexOf(r[1])<0)all.push(r[1])});
+ cats=cats.concat(sorted(all,p));if(cats.indexOf(cur)<0)cur="Semua";
+ $("list").innerHTML="";
+ pr.forEach(function(r){var tn=tone(r[1]),s=split(r[2],tn),d=document.createElement("details");d.dataset.cat=r[1];
+  d.innerHTML="<summary><span class='ic "+tn+"'>"+s[0]+"</span><span class='tt'>"+esc(s[1])+"<small>"+esc(r[1])+"</small></span></summary><div class='body'>"+bodyHTML(r[3]||"")+"</div>";
+  $("list").appendChild(d)});
+ $("tabs").innerHTML="";
+ if(cats.length>2)cats.forEach(function(c){var b=document.createElement("button");b.textContent=c;if(c===cur)b.className="on";b.onclick=function(){cur=c;render()};$("tabs").appendChild(b)});
+ else $("tabs").style.display="none";
+ filter()}
+function filter(){var t=$("q").value.toLowerCase(),n=0;
+ [].slice.call($("list").children).forEach(function(d){
+  var ok=(cur==="Semua"||d.dataset.cat===cur)&&d.textContent.toLowerCase().indexOf(t)>=0;
+  d.style.display=ok?"":"none";if(ok)n++;if(t&&ok)d.open=true});
+ $("empty").style.display=n?"none":"block"}
+function renderFb(){var h="<div class='fb'><p>Ceritakan pengalaman, saran, atau kendala selama magang. Masukanmu dibaca oleh pihak hotel.</p>";
+ if(FEEDBACK_FORM_URL){var u=FEEDBACK_FORM_URL+(FEEDBACK_FORM_URL.indexOf("?")<0?"?":"&")+"embedded=true";
+  h+="<a class='btn' target='_blank' rel='noopener' href='"+esc(FEEDBACK_FORM_URL)+"'>Buka formulir</a>";
+  if(FEEDBACK_EMAIL)h+="<a class='btn alt' href='mailto:"+esc(FEEDBACK_EMAIL)+"?subject=Masukan%20anak%20magang'>Kirim lewat email</a>";
+  h+="<iframe src='"+esc(u)+"' title='Formulir masukan' loading='lazy'></iframe>"}
+ else if(FEEDBACK_EMAIL)h+="<a class='btn' href='mailto:"+esc(FEEDBACK_EMAIL)+"?subject=Masukan%20anak%20magang'>Kirim masukan lewat email</a>";
+ else h+="<p style='color:var(--muted)'>Formulir belum dihubungkan. Pengelola halaman: isi FEEDBACK_FORM_URL atau FEEDBACK_EMAIL di index.html.</p>";
+ $("fb").innerHTML=h+"</div>"}
+$("q").addEventListener("input",filter);
+window.addEventListener("hashchange",function(){render();window.scrollTo(0,0)});
+var st=$("status");
+if(SHEET_CSV_URL){
+ fetch(SHEET_CSV_URL+(SHEET_CSV_URL.indexOf("?")<0?"?":"&")+"t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.text()})
+ .then(function(t){var p=parseCSV(t).slice(1).filter(function(r){return r[0]&&r[2]&&r[2].trim()});
+  if(p.length){rows=p.map(function(r){var k=r[0].trim().toLowerCase();if(k.indexOf("dep")===0)k="departemen";return[k,(r[1]||"Umum").trim(),r[2].trim(),r[3]||""]});st.textContent="Isi diperbarui dari Google Sheet"}
+  render()}).catch(function(){st.textContent="Google Sheet gagal dimuat, menampilkan contoh isi";render()});
+}else{st.textContent="Google Sheet belum dihubungkan, menampilkan contoh isi";render()}
+</script>
+</body>
+</html>

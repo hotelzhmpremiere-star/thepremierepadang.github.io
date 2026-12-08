@@ -102,22 +102,6 @@ var PAGES = {
  departemen:{t:"Rules departemen",d:"Pilih departemen tempat kamu bertugas.",i:"🏢",n:"Dept"},
  masukan:{t:"Masukan untuk hotel",d:"Saran dan kesanmu membantu hotel menjadi lebih baik.",i:"💬",n:"Masukan"}
 };
-var FALLBACK = [
-["rules","Boleh","✅ Yang boleh dilakukan","- Menyapa tamu dengan ramah dan senyum\n- Mengantar tamu ke lokasi yang ditanyakan\n- Bertanya ke pembimbing kalau ragu\n- Mencatat kegiatan di logbook"],
-["rules","Tidak boleh","❌ Yang tidak boleh dilakukan","- Meminta atau menerima tip dari tamu\n- Masuk kamar tamu tanpa tugas dan izin\n- Memotret tamu atau area privat\n- Membocorkan data tamu dan hotel\n- Bermain HP di area tamu"],
-["rules","Umum","👔 Penampilan dan seragam","- Rapi, bersih, name tag terpasang\n- Rambut dan kuku sesuai standar hotel"],
-["rules","Umum","⏰ Kehadiran","- Hadir 15 menit sebelum shift\n- Isi absensi setiap hari\n- Izin atau sakit: kabari pembimbing sebelum shift"],
-["rules","Keselamatan","🧯 Keselamatan kerja","- Kenali jalur evakuasi, APAR, dan titik kumpul\n- Laporkan hal berbahaya segera"],
-["training","Dasar","🏨 Pengenalan hotel","- Profil, struktur organisasi, dan fasilitas hotel\n- Peran tiap departemen"],
-["training","Dasar","🗣️ Salam dan telepon","- Salam sesuai waktu: pagi, siang, sore, malam\n- Angkat telepon sebelum dering ketiga\n- Sebut nama hotel, departemen, dan nama kamu"],
-["training","Keselamatan","🔥 Kebakaran dan darurat","- Tetap tenang dan bunyikan alarm\n- Ikuti jalur evakuasi menuju titik kumpul"],
-["departemen","HK","🛏️ Housekeeping (HK)","- Ikuti daftar kamar dari supervisor\n- Gunakan APD saat membersihkan\n- Barang tamu yang ditemukan: serahkan ke supervisor dan catat"],
-["departemen","FO","🛎️ Front Office (FO)","- Menangani check-in, check-out, dan informasi tamu\n- Jaga kerahasiaan data tamu\n- Anak magang membantu dengan pendampingan"],
-["departemen","Accounting","💼 Accounting","- Data keuangan bersifat rahasia\n- Cek angka dua kali\n- Dokumen tidak dibawa keluar ruangan"],
-["departemen","SM","📣 Sales and Marketing (SM)","- Membantu materi promosi dan data klien\n- Jangan menyebarkan harga atau data klien"],
-["departemen","ENG","🔧 Engineering (ENG)","- Gunakan APD dan ikuti prosedur K3\n- Jangan menyentuh panel listrik atau mesin tanpa pendamping"],
-["departemen","HRD","👥 HRD","- Mengurus absensi, penilaian, dan administrasi magang\n- Pertanyaan soal sertifikat dan kontrak ke HRD"]
-];
 function parseCSV(t){var r=[],row=[],c="",q=false,i=0;for(;i<t.length;i++){var ch=t[i];
  if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
  else if(ch=='"')q=true;else if(ch==','){row.push(c);c=""}
@@ -130,7 +114,7 @@ function bodyHTML(s){var o="",u=false;s.split("\n").forEach(function(l){l=l.trim
  else{if(u){o+="</ul>";u=false}o+="<p>"+esc(l)+"</p>"}});if(u)o+="</ul>";return o}
 function tone(c){c=c.toLowerCase();return c.indexOf("tidak")===0?"no":c.indexOf("boleh")===0?"ok":""}
 function split(t,tn){var m=t.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u);return m?[m[1],m[2]]:[tn==="ok"?"✅":tn==="no"?"❌":"📌",t]}
-var rows=FALLBACK,cur="Semua",lastPage="",$=function(id){return document.getElementById(id)};
+var loading=false,rows=[],cur="Semua",lastPage="",$=function(id){return document.getElementById(id)};
 function page(){var h=(location.hash||"#rules").slice(1);return PAGES[h]?h:"rules"}
 function sorted(cats,p){if(p!=="departemen")return cats;
  var o=DEPT_ORDER.filter(function(c){return cats.indexOf(c)>=0});
@@ -158,6 +142,7 @@ function filter(){var t=$("q").value.toLowerCase(),n=0;
  [].slice.call($("list").children).forEach(function(d){
   var ok=(cur==="Semua"||d.dataset.cat===cur)&&d.textContent.toLowerCase().indexOf(t)>=0;
   d.style.display=ok?"":"none";if(ok)n++;if(t&&ok)d.open=true});
+ $("empty").textContent=loading?"Memuat data…":rows.length?"Tidak ditemukan. Coba kata kunci lain.":"Data belum tersedia. Pastikan Google Sheet sudah dihubungkan.";
  $("empty").style.display=n?"none":"block"}
 function renderFb(){var h="<div class='fb'><p>Ceritakan pengalaman, saran, atau kendala selama magang. Masukanmu dibaca oleh pihak hotel.</p>";
  if(FEEDBACK_FORM_URL){var u=FEEDBACK_FORM_URL+(FEEDBACK_FORM_URL.indexOf("?")<0?"?":"&")+"embedded=true";
@@ -171,11 +156,15 @@ $("q").addEventListener("input",filter);
 window.addEventListener("hashchange",function(){render();window.scrollTo(0,0)});
 var st=$("status");
 if(SHEET_CSV_URL){
+ loading=true;render();
  fetch(SHEET_CSV_URL+(SHEET_CSV_URL.indexOf("?")<0?"?":"&")+"t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.text()})
- .then(function(t){var p=parseCSV(t).slice(1).filter(function(r){return r[0]&&r[2]&&r[2].trim()});
-  if(p.length){rows=p.map(function(r){var k=r[0].trim().toLowerCase();if(k==="boleh"||k==="aturan")k="rules";if(k.indexOf("dep")===0)k="departemen";return[k,(r[1]||"Umum").trim(),r[2].trim(),r[3]||""]});st.textContent="Isi diperbarui dari Google Sheet"}
-  render()}).catch(function(){st.textContent="Google Sheet gagal dimuat, menampilkan contoh isi";render()});
-}else{st.textContent="Google Sheet belum dihubungkan, menampilkan contoh isi";render()}
+ .then(function(t){var p=parseCSV(t).slice(1).filter(function(r){return r[0]&&r[2]&&r[2].trim()}),seen={};
+  rows=[];
+  p.forEach(function(r){var k=r[0].trim().toLowerCase();if(k==="boleh"||k==="aturan")k="rules";if(k.indexOf("dep")===0)k="departemen";
+   var x=[k,(r[1]||"Umum").trim(),r[2].trim(),r[3]||""],id=x[0]+"|"+x[1]+"|"+x[2];if(!seen[id]){seen[id]=1;rows.push(x)}});
+  st.textContent=rows.length?"Isi diperbarui dari Google Sheet":"Sheet kosong atau nama kolom tidak sesuai";
+  loading=false;render()}).catch(function(){st.textContent="Google Sheet gagal dimuat. Periksa link CSV.";loading=false;render()});
+}else{st.textContent="Google Sheet belum dihubungkan";render()}
 </script>
 </body>
 </html>

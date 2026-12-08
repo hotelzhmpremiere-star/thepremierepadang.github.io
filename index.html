@@ -82,32 +82,32 @@ nav a.on span{filter:none;opacity:1}
 </main>
 <nav id="nav" aria-label="Menu utama"></nav>
 <script>
-// ===== PENGRules =====
+// ===== PENGATURAN =====
 var HOTEL_NAME = "The Premiere Hotel Padang";
 // Link "Publish to web" format CSV dari Google Sheet:
-var SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSFWoBZW-D-uHJnNCcWZUAfD2CdETMoLHwSuDFH0XdNEyP4BuqBOdT9N_0EJwqvShTatZl6swH_Rz27/pub?output=csv";
+var SHEET_CSV_URL = "";
 // Link Google Form untuk halaman Masukan (opsional) dan/atau email tujuan:
 var FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfSj2GWXS0xGV8vASfZNcRWHNt942gSF2Arq2xkcN77NdzbDg/viewform";
 var FEEDBACK_EMAIL = "";
 // Kolom sheet (baris 1 = header): Halaman | Kategori | Judul | Isi
-// Halaman diisi salah satu: Boleh, Rules, Training, Departemen
+// Halaman diisi salah satu: Rules, Training, Departemen
+// Di halaman Rules, kategori "Boleh" diberi warna hijau dan "Tidak boleh" merah.
 // Judul boleh diawali emoji (jadi ikon). Isi: baris "- " jadi poin, baris lain jadi paragraf.
 // Urutan kategori di halaman Departemen:
 var DEPT_ORDER = ["HK","FO","Accounting","SM","ENG","HRD"];
 // =======================
 var PAGES = {
- boleh:{t:"Boleh dan tidak boleh",d:"Pegangan sikap selama di hotel.",i:"✅",n:"Boleh"},
- Rules:{t:"Rules hotel",d:"Rules umum yang berlaku untuk semua orang di hotel.",i:"📜",n:"Rules"},
+ rules:{t:"Rules hotel",d:"Yang boleh dan tidak boleh, serta aturan umum di hotel.",i:"📜",n:"Rules"},
  training:{t:"Materi training",d:"Bahan belajar untuk anak magang.",i:"🎓",n:"Training"},
  departemen:{t:"Rules departemen",d:"Pilih departemen tempat kamu bertugas.",i:"🏢",n:"Dept"},
  masukan:{t:"Masukan untuk hotel",d:"Saran dan kesanmu membantu hotel menjadi lebih baik.",i:"💬",n:"Masukan"}
 };
 var FALLBACK = [
-["boleh","Boleh","✅ Yang boleh dilakukan","- Menyapa tamu dengan ramah dan senyum\n- Mengantar tamu ke lokasi yang ditanyakan\n- Bertanya ke pembimbing kalau ragu\n- Mencatat kegiatan di logbook"],
-["boleh","Tidak boleh","❌ Yang tidak boleh dilakukan","- Meminta atau menerima tip dari tamu\n- Masuk kamar tamu tanpa tugas dan izin\n- Memotret tamu atau area privat\n- Membocorkan data tamu dan hotel\n- Bermain HP di area tamu"],
-["Rules","Umum","👔 Penampilan dan seragam","- Rapi, bersih, name tag terpasang\n- Rambut dan kuku sesuai standar hotel"],
-["Rules","Umum","⏰ Kehadiran","- Hadir 15 menit sebelum shift\n- Isi absensi setiap hari\n- Izin atau sakit: kabari pembimbing sebelum shift"],
-["Rules","Keselamatan","🧯 Keselamatan kerja","- Kenali jalur evakuasi, APAR, dan titik kumpul\n- Laporkan hal berbahaya segera"],
+["rules","Boleh","✅ Yang boleh dilakukan","- Menyapa tamu dengan ramah dan senyum\n- Mengantar tamu ke lokasi yang ditanyakan\n- Bertanya ke pembimbing kalau ragu\n- Mencatat kegiatan di logbook"],
+["rules","Tidak boleh","❌ Yang tidak boleh dilakukan","- Meminta atau menerima tip dari tamu\n- Masuk kamar tamu tanpa tugas dan izin\n- Memotret tamu atau area privat\n- Membocorkan data tamu dan hotel\n- Bermain HP di area tamu"],
+["rules","Umum","👔 Penampilan dan seragam","- Rapi, bersih, name tag terpasang\n- Rambut dan kuku sesuai standar hotel"],
+["rules","Umum","⏰ Kehadiran","- Hadir 15 menit sebelum shift\n- Isi absensi setiap hari\n- Izin atau sakit: kabari pembimbing sebelum shift"],
+["rules","Keselamatan","🧯 Keselamatan kerja","- Kenali jalur evakuasi, APAR, dan titik kumpul\n- Laporkan hal berbahaya segera"],
 ["training","Dasar","🏨 Pengenalan hotel","- Profil, struktur organisasi, dan fasilitas hotel\n- Peran tiap departemen"],
 ["training","Dasar","🗣️ Salam dan telepon","- Salam sesuai waktu: pagi, siang, sore, malam\n- Angkat telepon sebelum dering ketiga\n- Sebut nama hotel, departemen, dan nama kamu"],
 ["training","Keselamatan","🔥 Kebakaran dan darurat","- Tetap tenang dan bunyikan alarm\n- Ikuti jalur evakuasi menuju titik kumpul"],
@@ -131,7 +131,7 @@ function bodyHTML(s){var o="",u=false;s.split("\n").forEach(function(l){l=l.trim
 function tone(c){c=c.toLowerCase();return c.indexOf("tidak")===0?"no":c.indexOf("boleh")===0?"ok":""}
 function split(t,tn){var m=t.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u);return m?[m[1],m[2]]:[tn==="ok"?"✅":tn==="no"?"❌":"📌",t]}
 var rows=FALLBACK,cur="Semua",lastPage="",$=function(id){return document.getElementById(id)};
-function page(){var h=(location.hash||"#boleh").slice(1);return PAGES[h]?h:"boleh"}
+function page(){var h=(location.hash||"#rules").slice(1);return PAGES[h]?h:"rules"}
 function sorted(cats,p){if(p!=="departemen")return cats;
  var o=DEPT_ORDER.filter(function(c){return cats.indexOf(c)>=0});
  return o.concat(cats.filter(function(c){return o.indexOf(c)<0}))}
@@ -173,7 +173,7 @@ var st=$("status");
 if(SHEET_CSV_URL){
  fetch(SHEET_CSV_URL+(SHEET_CSV_URL.indexOf("?")<0?"?":"&")+"t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.text()})
  .then(function(t){var p=parseCSV(t).slice(1).filter(function(r){return r[0]&&r[2]&&r[2].trim()});
-  if(p.length){rows=p.map(function(r){var k=r[0].trim().toLowerCase();if(k.indexOf("dep")===0)k="departemen";return[k,(r[1]||"Umum").trim(),r[2].trim(),r[3]||""]});st.textContent="Isi diperbarui dari Google Sheet"}
+  if(p.length){rows=p.map(function(r){var k=r[0].trim().toLowerCase();if(k==="boleh"||k==="aturan")k="rules";if(k.indexOf("dep")===0)k="departemen";return[k,(r[1]||"Umum").trim(),r[2].trim(),r[3]||""]});st.textContent="Isi diperbarui dari Google Sheet"}
   render()}).catch(function(){st.textContent="Google Sheet gagal dimuat, menampilkan contoh isi";render()});
 }else{st.textContent="Google Sheet belum dihubungkan, menampilkan contoh isi";render()}
 </script>
